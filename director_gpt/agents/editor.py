@@ -231,11 +231,6 @@ class VideoRenderer:
         Takes project JSON (with shots, soundtrack, and edit_decisions)
         and renders a final stitched MP4 using FFmpeg.
         """
-        if not shutil.which("ffmpeg"):
-            raise RuntimeError(
-                "FFmpeg is not installed. Install it with: sudo apt-get install ffmpeg"
-            )
-
         scenes = project_data.get("scenes", [])
         edit_decisions = project_data.get("edit_decisions", [])
         soundtrack = project_data.get("soundtrack", [])
@@ -246,6 +241,11 @@ class VideoRenderer:
 
         if not shots:
             raise ValueError("No shots found in project data.")
+
+        if not shutil.which("ffmpeg"):
+            raise RuntimeError(
+                "FFmpeg is not installed. Install it with: sudo apt-get install ffmpeg"
+            )
 
         clip_files = []
 

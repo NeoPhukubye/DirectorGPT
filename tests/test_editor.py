@@ -181,7 +181,7 @@ def test_video_renderer_stitch_with_images(tmp_path):
         "soundtrack": [],
     }
 
-    with patch("subprocess.run") as mock_run:
+    with patch("subprocess.run") as mock_run, patch("shutil.which", return_value="/usr/bin/ffmpeg"):
         mock_run.return_value = MagicMock()
         # Mock Path methods to avoid actual file operations
         with patch("pathlib.Path.exists", return_value=False):
